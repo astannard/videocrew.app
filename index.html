@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VideoCrew: script, film and edit videos on your phone</title>
+<meta name="claude:search" content="A dark, single-page marketing website for VideoCrew, an Android and Wear OS app for filming solo videos. Visitors read how the app scripts, films and edits on the phone, then tap store badges for Google Play or see that the App Store version is coming soon. Looks like a modern app landing page with phone and watch mock-ups, pricing and FAQ.">
+<meta name="description" content="VideoCrew is a film crew for one. It writes your multi-shot script, directs you on a teleprompter, and assembles the finished, captioned video on your phone. Free on Google Play.">
+<link rel="canonical" href="https://videocrew.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0E1117">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://videocrew.app/">
+<meta property="og:title" content="VideoCrew: your whole crew, on your phone">
+<meta property="og:description" content="Script it. Film it. Finish it. AI shot scripts, teleprompter filming, a Wear OS remote and one-tap editing, all on Android.">
+<meta property="og:image" content="https://videocrew.app/img/teleprompter.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product landing page, calm director's tone
+   IDEA the directed shot: every section is a shot with START/CUE/END direction, the page reads like a shot list
+   PICTURE phone running the teleprompter with the watch viewfinder beside it; later the assembly pipeline as a route of stations
+   COLOUR night navy ground, sky for the one action, amber-brown take as its pair, four direction hues as the strip
+   TYPE Manrope 800 display + Inter text, no mono face
+   LAYOUT laptop: title left, devices right in hero; steps alternate text/screens. phone: title, devices, buttons, then stacked steps */
+:root{color-scheme:dark;--bg:#0E1117;--surface:#171C24;--raised:#1F2733;--line:#2C3644;--ink:#F2F5F9;--muted:#9AA6B6;--sky:#5BC4FF;--on-sky:#04263D;--deep:#12395A;--take:#4A3200;--on-take:#FFD9A0;--rec:#FF3B5C;--start:#F5B82E;--start-t:#2A2108;--cue:#D39BF0;--cue-t:#261A2E;--end:#2EC4D6;--end-t:#0C2A2F;--zoom:#3DD68C;--zoom-t:#0F2A1E;--disp:Manrope,system-ui,sans-serif;--text:Inter,Roboto,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+a{color:var(--sky)}
+img{display:block}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,6.2vw,76px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font:600 17px/1 var(--text);text-decoration:none;white-space:nowrap}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn.p{background:var(--sky);color:var(--on-sky)}
+.btn.o{border:1.5px solid var(--line);color:var(--ink)}
+.btn.t{background:var(--take);color:var(--on-take)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:8px;border:1.5px solid currentColor;font:600 14px/1.3 var(--text)}
+.pill b{font-size:13px;letter-spacing:.04em}
+.pill span{color:var(--ink)}
+.s{color:var(--start);background:var(--start-t)}.c{color:var(--cue);background:var(--cue-t)}.e{color:var(--end);background:var(--end-t)}.z{color:var(--zoom);background:var(--zoom-t)}
+.strip{display:flex;flex-wrap:wrap;gap:8px}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.nav{display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 21px/1 var(--disp);letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.nav nav{display:flex;gap:24px;margin-left:auto}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:500}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{height:42px;padding:0 18px;font-size:15px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{max-width:9.5em}
+.hero .lead{margin-top:22px}
+.hero .strip{margin-top:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+.stage{position:relative;height:620px}
+.phone{position:absolute;width:290px;aspect-ratio:600/1336;border-radius:42px;background:#05070A;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.75),inset 0 0 0 1.5px #2A313C}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px}
+.watch{position:absolute;width:200px;aspect-ratio:1;border-radius:50%;background:#05070A;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 2px #333B47}
+.watch img{width:100%;height:100%;border-radius:50%}
+.watch::before,.watch::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:118px;height:60px;background:#1A1F27;z-index:-1}
+.watch::before{top:-46px;border-radius:18px 18px 0 0}.watch::after{bottom:-46px;border-radius:0 0 18px 18px}
+.hero .phone{left:50%;top:0;transform:translateX(-62%)}
+.hero .watch{right:0;bottom:36px}
+.tag{position:absolute;left:0;top:120px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;max-width:190px}
+.tag strong{display:block;font:700 15px/1.3 var(--disp)}
+.tag .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rec);margin-right:6px}
+/* steps */
+.steps-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.steps-head .lead{max-width:28em}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:56px;border-top:1px solid var(--line)}
+.step:nth-child(even) .shots{order:-1}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--deep);color:var(--sky);font:800 18px/1 var(--disp);margin-bottom:18px}
+.step h3{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.step p{margin-top:16px;color:var(--muted);font-size:17px;max-width:30em}
+.step ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.step li{display:flex;gap:12px;align-items:baseline}
+.step li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sky);transform:translateY(-2px)}
+.step .strip{margin-top:22px}
+.shots{position:relative;height:540px}
+.shots .phone{width:236px}
+.shots .phone:first-child{left:6%;top:0}
+.shots .phone:nth-child(2){right:6%;top:60px}
+.shots .watch{width:170px}
+.wgrid{display:grid;grid-template-columns:repeat(2,170px);gap:24px 28px;justify-content:center;align-content:center;height:100%}
+.wgrid .watch{position:relative}
+.wgrid figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:56px}
+.wgrid figure{margin:0}
+/* vpml */
+.vpml .wrap:first-child{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+.shot{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:14px;justify-items:start}
+.shot p{font-size:17px;line-height:1.5}
+.shd{display:flex;gap:12px;align-items:center}
+.sb{flex:none;background:var(--deep);color:var(--sky);border-radius:8px;padding:6px 10px;font:700 14px/1 var(--text)}
+.chip{display:inline-flex;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);color:var(--muted);font:600 14px/1.3 var(--text)}
+.ai{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.ai div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ai h3{font-size:18px}
+.ai p{color:var(--muted);font-size:15px;margin-top:8px}
+.ai small{display:inline-block;margin-top:14px;font:600 13px/1 var(--text);color:var(--sky)}
+/* pipeline */
+.pipe{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.pipe::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--sky),var(--zoom))}
+.st{position:relative;text-align:center}
+.st i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--bg);border:3px solid var(--sky);font:800 15px/1 var(--disp);font-style:normal;color:var(--sky)}
+.st:last-child i{background:var(--sky);color:var(--on-sky)}
+.st strong{display:block;margin-top:14px;font:700 16px/1.25 var(--disp)}
+.st span{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.4}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:56px}
+.figs div{border-left:1px solid var(--line);padding-left:18px}
+.figs b{display:block;font:800 clamp(28px,3vw,40px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.figs span{color:var(--muted);font-size:14px}
+/* privacy */
+.priv{background:var(--surface);border-block:1px solid var(--line)}
+.priv .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.priv svg{width:120px;height:120px}
+.priv h2{max-width:16em}
+.priv p{margin-top:14px;color:var(--muted);max-width:44em;font-size:17px}
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;margin-top:48px;align-items:stretch}
+.plan{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column}
+.plan.on{border:2.5px solid var(--sky);background:linear-gradient(180deg,var(--deep),var(--surface) 70%)}
+.plan h3{font-size:26px}
+.price{margin-top:18px;font:800 48px/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.price small{font:500 16px var(--text);color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:12px}
+.plan li{display:flex;gap:12px}
+.plan li svg{flex:none;width:22px;height:22px;fill:var(--sky)}
+.plan .btn{margin-top:auto;justify-content:center}
+.toggle{align-self:flex-start;display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:16px}
+.toggle button{border:0;background:none;color:var(--muted);font:600 14px var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.toggle button[aria-pressed=true]{background:var(--take);color:var(--on-take)}
+.save{display:inline-block;margin-left:8px;background:var(--sky);color:var(--on-sky);border-radius:999px;padding:3px 10px;font:600 12px/1.4 var(--text);vertical-align:6px}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 18px/1.35 var(--disp);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--sky);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+/* end */
+.final{text-align:left}
+.final .wrap{background:var(--sky);color:var(--on-sky);border-radius:32px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.final h2{color:var(--on-sky)}
+.final p{margin-top:12px;font-size:18px}
+.final .badge{border-color:#000}.final .badge.soon{opacity:.75}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer nav a{color:var(--muted);text-decoration:none}
+footer p{color:var(--muted);font-size:14px;width:100%}
+/* store badges */
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.badge{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 22px 0 18px;border-radius:14px;background:#000;border:1.5px solid #3A4250;color:#fff;text-decoration:none;font:700 21px/1 var(--disp);letter-spacing:-.01em;white-space:nowrap}
+.badge svg{width:28px;height:28px;flex:none}
+.badge span{display:grid;gap:3px}
+.badge small{font:500 12px/1 var(--text);letter-spacing:.02em;color:#C9D1DC}
+.badge:hover{border-color:var(--sky)}
+.badge.soon{opacity:.62;border-style:dashed}
+.badge.soon:hover{opacity:.85}
+.badge.mine{box-shadow:0 0 0 3px var(--sky)}
+.badges.big .badge{height:68px;font-size:24px}.badges.big .badge svg{width:32px;height:32px}
+/* download */
+.dl{background:var(--surface);border-block:1px solid var(--line)}
+.dl .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.stores{display:grid;gap:16px}
+.store{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:24px}
+.store>svg{grid-row:span 2;width:44px;height:44px}
+.store h3{font-size:20px}
+.store p{color:var(--muted);font-size:15px}
+.store .badges{grid-column:1/-1;margin-top:12px}
+.store .tagline{display:inline-block;font:600 12px/1 var(--text);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:6px;margin-left:8px;vertical-align:3px}
+.live{background:var(--zoom-t);color:var(--zoom)}.later{background:var(--start-t);color:var(--start)}
+.store.here{border-color:var(--sky)}
+.notify{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin-top:12px}
+.notify input{flex:1 1 14em;height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 18px;font:16px var(--text)}
+.notify .btn{height:48px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin-top:10px}
+/* polish */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 78% 40%,rgba(91,196,255,.16),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(211,155,240,.08),transparent 70%)}
+.dstrip{display:flex;height:4px}.dstrip i{flex:1}
+.dstrip i:nth-child(1){background:var(--start)}.dstrip i:nth-child(2){background:var(--cue)}.dstrip i:nth-child(3){background:var(--end)}.dstrip i:nth-child(4){background:var(--zoom)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--text);color:var(--sky);background:var(--deep);border-radius:999px;padding:8px 14px;margin-bottom:22px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--rec)}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.use{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start}
+.use h3{font-size:19px}.use p{color:var(--muted);font-size:15px}
+.use .pill{justify-self:start;font-size:13px}
+.final .wrap{position:relative;overflow:hidden}
+.final .dstrip{position:absolute;left:0;right:0;bottom:0;height:8px}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@media(max-width:980px){.uses{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.uses{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.ai{grid-template-columns:1fr 1fr}.pipe{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:32px}.pipe::before{display:none}}
+@media(max-width:860px){
+ .dl .wrap{grid-template-columns:minmax(0,1fr)}
+ .nav nav{display:none}.nav .btn{margin-left:auto}
+ .hero .wrap,.step,.vpml .wrap:first-child,.faq .wrap,.plans,.final .wrap{grid-template-columns:minmax(0,1fr)}
+ .step:nth-child(even) .shots{order:0}
+ .stage{height:500px;order:0}.hero .phone{width:228px;transform:translateX(-58%)}.hero .watch{width:150px;bottom:30px;right:2%}.tag{display:none}
+ .shots{height:470px}.shots .phone{width:200px}.shots .phone:first-child{left:2%}.shots .phone:nth-child(2){right:2%}
+ .priv .wrap{grid-template-columns:minmax(0,1fr)}.priv svg{width:80px;height:80px}
+}
+@media(max-width:520px){
+ .ai{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shots .phone{width:168px}.wgrid{grid-template-columns:repeat(2,130px);gap:16px}.wgrid .watch{width:130px}.wgrid figcaption{margin-top:48px}
+ .hero .phone{width:200px}.stage{height:440px}.hero .watch{width:128px}
+ .logo span{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.hero .watch{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}}
+</style>
+
+</head>
+<body>
+<header><div class="nav wrap">
+ <a class="logo" href="#top" aria-label="VideoCrew home"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#5BC4FF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-14 13 23)"><rect x="13" y="14" width="38" height="9" rx="2"/><path d="M23 14l-4 9M33 14l-4 9M43 14l-4 9"/></g><rect x="13" y="27" width="38" height="25" rx="4"/></g><circle cx="32" cy="39.5" r="5" fill="#FF3B5C"/></svg><span>VideoCrew</span></a>
+ <nav><a href="#how">How it works</a><a href="#script">AI scripts</a><a href="#finish">Editing</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+ <a class="btn p" href="#download">Get the app</a>
+</div></header>
+<div class="dstrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<section class="band hero" id="top"><div class="wrap">
+ <div>
+  <span class="eyebrow"><i></i>Now on Android and Wear OS</span>
+  <h1>Your whole video crew, on your phone.</h1>
+  <p class="lead">Script it. Film it. Finish it. VideoCrew is a film crew for one. It writes your multi-shot script, directs you through every take on a teleprompter, and assembles the finished video on the phone. No laptop, no editing timeline.</p>
+  <div class="strip" aria-label="Example shot directions"><span class="pill s"><b>START</b><span>Smile into lens</span></span><span class="pill c"><b>CUE</b><span>Gesture to camera</span></span><span class="pill z"><b>ZOOM</b><span>1.3x</span></span><span class="pill e"><b>END</b><span>Hold 2s</span></span></div>
+  <div class="badges"><a class="badge" data-store="play" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="badge soon" data-store="ios" href="#download" aria-label="App Store version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Coming soon on the</small>App Store</span></a></div>
+  <p class="note">Free to film, edit and caption, with 5 AI scripts to try. iPhone and Apple Watch versions are on the way.</p>
+ </div>
+ <div class="stage" aria-label="VideoCrew on a phone and a Wear OS watch">
+  <div class="phone"><img src="img/teleprompter.webp" alt="Teleprompter screen with START, CUE and END direction banners over the script" width="600" height="1336"></div>
+  <div class="watch"><img src="img/w-viewfinder.webp" alt="Wear OS watch showing the rear camera live viewfinder and a Rec button" width="360" height="360"></div>
+ </div>
+</div></section>
+
+<section class="band dl" id="download"><div class="wrap">
+ <div><h2>Get VideoCrew</h2>
+  <p class="lead" style="margin-top:18px">Install it on your Android phone and it finds your Wear OS watch on its own. Filming, editing and captions are free. Pro is free for the first 7 days.</p>
+  <div class="strip" style="margin-top:24px"><span class="pill s"><b>START</b><span>Install</span></span><span class="pill c"><b>CUE</b><span>Type a topic</span></span><span class="pill e"><b>END</b><span>Film tonight</span></span></div></div>
+ <div class="stores">
+  <article class="store" id="s-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><h3>Android and Wear OS <span class="tagline live">Available</span></h3><p>Android phones, with the watch remote on Wear OS watches paired to that phone.</p>
+   <div class="badges" style="margin-top:12px"><a class="badge" data-store="play" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Get it on</small>Google Play</span></a></div></article>
+  <article class="store" id="s-ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F2F5F9" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><h3>iPhone and Apple Watch <span class="tagline later">Coming soon</span></h3><p>The iOS version is in the works. Send us a note and we'll email you the day it lands on the App Store.</p>
+   <div class="notify"><a class="btn o" href="mailto:hello@videocrew.app?subject=Tell%20me%20when%20VideoCrew%20is%20on%20iPhone">Email me when it's out</a><p class="hint" style="width:100%">Or write to hello@videocrew.app</p></div></article>
+ </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+ <div class="steps-head"><h2>Four steps from idea to upload</h2><p class="lead">Each video is a scene made of short shots. You only ever look at the shot in front of you.</p></div>
+ <div class="steps">
+  <article class="step rv" id="script">
+   <div><span class="num">1</span><h3>Write the shots with AI</h3>
+    <p>Type a topic and a few rough bullets, pick a length and a tone. AI Script Studio turns them into numbered shots with timings, word counts and camera directions, paced at 150 words a minute.</p>
+    <ul><li>Multi-shot scripts or three opening hooks to choose from</li><li>30, 45, 60 or 90 seconds, in one of four delivery tones</li><li>Import your own .md, .txt or .zip scripts</li></ul></div>
+   <div class="shots"><div class="phone"><img src="img/ai-prompt.webp" alt="AI Script Studio prompt with topic, bullet notes, target length and tone" loading="lazy" width="600" height="1332"></div><div class="phone"><img src="img/ai-result.webp" alt="Generated visual script with three shots and direction pills" loading="lazy" width="600" height="1332"></div></div>
+  </article>
+  <article class="step rv">
+   <div><span class="num">2</span><h3>Film to on-screen direction</h3>
+    <p>The script scrolls on screen while you record. Direction banners tell you where to look and what to do at the start, middle and end of each shot, so every cut lands clean.</p>
+    <ul><li>Zoom set per shot, with Auto-Zoom punch-ins mid-shot</li><li>Exposure and white balance lock, auto-stop on silence</li><li>External mics with a live level meter</li><li>Star the best take; it goes straight to the edit</li></ul></div>
+   <div class="shots"><div class="phone"><img src="img/scenes.webp" alt="Scenes list with shot timing, Auto-Zoom and START, CUE and END directions" loading="lazy" width="600" height="1332"></div><div class="phone"><img src="img/takes.webp" alt="Takes review with the best take starred" loading="lazy" width="600" height="1332"></div></div>
+  </article>
+  <article class="step rv" id="watch">
+   <div><span class="num">3</span><h3>Run the camera from your wrist</h3>
+    <p>Put the phone on a tripod across the room and drive it from a Wear OS watch. See the live viewfinder, read your opening direction, start a countdown and keep or redo the take without walking back to the phone.</p>
+    <div class="strip"><span class="pill s"><b>START</b><span>Read on the watch</span></span><span class="pill e"><b>END</b><span>Keep or retake</span></span></div></div>
+   <div class="shots"><div class="wgrid">
+    <figure><div class="watch"><img src="img/w-scenes.webp" alt="Watch list of scenes" loading="lazy" width="360" height="360"></div><figcaption>Pick the shot</figcaption></figure>
+    <figure><div class="watch"><img src="img/w-prompt.webp" alt="Watch showing the start direction before recording" loading="lazy" width="360" height="360"></div><figcaption>Read the direction</figcaption></figure>
+    <figure><div class="watch"><img src="img/w-countdown.webp" alt="Watch viewfinder counting down from 3" loading="lazy" width="360" height="360"></div><figcaption>Count in</figcaption></figure>
+    <figure><div class="watch"><img src="img/w-done.webp" alt="Watch with take complete actions" loading="lazy" width="360" height="360"></div><figcaption>Keep or retake</figcaption></figure>
+   </div></div>
+  </article>
+  <article class="step rv" id="finish">
+   <div><span class="num">4</span><h3>Assemble with one tap</h3>
+    <p>VideoCrew joins your starred takes, trims the dead air, evens out colour and sound between shots and adds captions. All of it runs on the phone, then exports the finished video without leaving the phone.</p>
+    <ul><li>Tight, natural or relaxed cut pacing</li><li>Colour match across cuts and skin redness reduction</li><li>Intro, outro and background music that ducks under your voice</li></ul></div>
+   <div class="shots"><div class="phone"><img src="img/shots.webp" alt="Scene with three shots and filming progress" loading="lazy" width="600" height="1332"></div><div class="phone"><img src="img/assembly.webp" alt="Assembly studio with colour, silence trim and audio settings" loading="lazy" width="600" height="1332"></div></div>
+  </article>
+ </div>
+</div></section>
+
+<section class="band vpml" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+ <div><h2>A script that knows how to be filmed</h2>
+  <p class="lead" style="margin-top:18px">Every shot comes as a card: the words to say, how long it runs, which camera and zoom to use, and what to do at the start, middle and end. The teleprompter, the watch and the editor all follow the same card, so nothing gets lost between writing and filming. Edit any card before you shoot.</p></div>
+ <div><article class="shot"><div class="shd"><span class="sb">Shot 1/3</span><h3>Hook: window key light</h3></div>
+  <div class="strip"><span class="pill z"><span style="color:inherit">1.0x zoom</span></span><span class="chip">~11s · 26 words</span><span class="chip">Back camera</span></div>
+  <span class="pill s"><b>START</b><span>Smile and lean slightly into the lens</span></span>
+  <p>Stop buying expensive studio lights before you try one simple window trick.</p>
+  <span class="pill z"><b>ZOOM</b><span>Punch in to 1.25x</span></span>
+  <p>Step forty-five degrees to a bright window and watch your skin tones come alive.</p>
+  <span class="pill e"><b>END</b><span>Hold the pose for a clean cut</span></span>
+ </article><p class="small">Example shot card, written by AI Script Studio from a topic and three bullets.</p></div>
+</div>
+<div class="wrap"><div class="ai">
+ <div><h3>Managed Cloud AI</h3><p>No API key to set up. Scripts are written through the VideoCrew server.</p><small>Pro: 200 scripts a month</small></div>
+ <div><h3>Your own Gemini key</h3><p>Bring your own API key and pay Google directly for what you use.</p><small>Pay as you go</small></div>
+ <div><h3>Gemini Nano</h3><p>On supported phones, scripts are written on the device itself, offline.</p><small>On supported phones</small></div>
+ <div><h3>Offline director</h3><p>No AI at all. Paste your script and the app splits it into shots and adds directions.</p><small>Works with no connection</small></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+ <h2 style="max-width:15em">What happens when you tap Assemble</h2>
+ <div class="pipe" role="list">
+  <div class="st rv" role="listitem"><i>1</i><strong>Best takes</strong><span>Starred take for each shot</span></div>
+  <div class="st rv" role="listitem"><i>2</i><strong>Silence trim</strong><span>Dead air cut at your pacing</span></div>
+  <div class="st rv" role="listitem"><i>3</i><strong>Colour match</strong><span>Exposure and white balance evened out</span></div>
+  <div class="st rv" role="listitem"><i>4</i><strong>Skin tone</strong><span>Skin-tone LUTs and redness reduction</span></div>
+  <div class="st rv" role="listitem"><i>5</i><strong>Audio polish</strong><span>Loudness, wind filter, ducked music</span></div>
+  <div class="st rv" role="listitem"><i>6</i><strong>Captions</strong><span>Burned in, plus an .srt file</span></div>
+  <div class="st rv" role="listitem"><i>7</i><strong>Export</strong><span>A 1080×1920 file, made on the phone</span></div>
+ </div>
+ <div class="figs"><div><b>−16 dBFS</b><span>loudness, matched across shots</span></div><div><b>1080×1920</b><span>vertical HD export</span></div><div><b>0 uploads</b><span>footage processed on the phone</span></div><div><b>1 tap</b><span>from takes to a finished file</span></div></div>
+</div></section>
+
+<section class="band priv"><div class="wrap">
+ <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#5BC4FF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-14 13 23)"><rect x="13" y="14" width="38" height="9" rx="2"/><path d="M23 14l-4 9M33 14l-4 9M43 14l-4 9"/></g><rect x="13" y="27" width="38" height="25" rx="4"/></g><circle cx="32" cy="39.5" r="5" fill="#FF3B5C"/></svg>
+ <div><h2>Your footage never leaves your phone</h2><p>Filming, colour grading, audio and captions all run on the device. Only the words you send to AI Script Studio go to the cloud, and you can switch that off by using Gemini Nano or the offline director.</p></div>
+</div></section>
+
+<section class="band" id="uses"><div class="wrap">
+ <h2 style="max-width:16em">Made for people who film alone</h2>
+ <p class="lead" style="margin-top:18px">If you are the writer, the presenter and the camera operator, VideoCrew is the rest of the crew.</p>
+ <div class="uses">
+  <div class="use rv"><span class="pill s"><b>START</b><span>Hook in 3 seconds</span></span><h3>Short-form creators</h3><p>Vertical videos with a tight opening hook, captions burned in and dead air trimmed.</p></div>
+  <div class="use rv"><span class="pill c"><b>CUE</b><span>Hold the product up</span></span><h3>Small businesses</h3><p>Product demos and how-tos filmed in the shop, with the phone on a tripod and the watch on your wrist.</p></div>
+  <div class="use rv"><span class="pill z"><b>ZOOM</b><span>Push in for the key point</span></span><h3>Teachers and trainers</h3><p>Short explainer lessons broken into shots, so a fluffed line means one retake, not a restart.</p></div>
+  <div class="use rv"><span class="pill e"><b>END</b><span>Point to the link</span></span><h3>Coaches and experts</h3><p>Talking-head tips that look consistent from week to week, with matched colour and sound.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+ <h2>Film, edit and caption for free. Go Pro for AI scripts that sound like you.</h2>
+ <div class="plans">
+  <div class="plan rv"><h3>Free</h3><div class="price">$0</div>
+   <ul>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Unlimited scenes, shots and takes, with best-take starring</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Teleprompter filming with direction banners and zoom presets</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>One-tap assembly with silence trim, colour match and audio polish</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Burned-in captions and .srt export</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>5 AI scripts to try in AI Script Studio</li>
+   </ul><a class="btn o" href="#download">Download free</a></div>
+  <div class="plan on rv"><h3>Pro <span class="save" id="save">Save 30%</span></h3>
+   <div class="toggle" role="group" aria-label="Billing period"><button type="button" id="yr" aria-pressed="true">Yearly</button><button type="button" id="mo" aria-pressed="false">Monthly</button></div>
+   <div class="price" id="price">$49.99 <small>per year</small></div>
+   <ul>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Everything in Free</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Turn rough notes into multi-shot scripts timed to your pace</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Auto-Direct any draft with framing, zoom cues and shot variety</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Sound like yourself with customisable Script Voices and 1-tap rewrites</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Edit whole scenes, tighten scripts, or generate 3 opening hooks on demand</li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>200 Cloud AI scripts a month included, with zero setup</li>
+   </ul><a class="btn p" href="#download">Start 7-day free trial</a>
+   <p class="note">Cancel anytime in Google Play subscriptions.</p></div>
+ </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap">
+ <h2>Questions</h2>
+ <div>
+  <details open><summary>Do I need a laptop or editing software?</summary><p>No. Writing, filming, editing and exporting all happen in the app on your phone.</p></details>
+  <details><summary>Which devices does it work on?</summary><p>Android phones today, with the watch remote on Wear OS watches paired to that phone. iPhone and Apple Watch versions are coming to the App Store. Use the <a href="#download">download section</a> to hear when.</p></details>
+  <details><summary>Can I use a microphone?</summary><p>Yes. USB and wireless mics work, with a live level meter on screen while you record.</p></details>
+  <details><summary>Can I use a script I already wrote?</summary><p>Yes. Paste it in or import a .md, .txt or .zip file, and VideoCrew splits it into shots and adds directions you can edit.</p></details>
+  <details><summary>Does my video get uploaded anywhere?</summary><p>No. All video and audio processing runs on the phone. Only script prompts are sent to the cloud, and only if you use Managed Cloud AI or your own Gemini key.</p></details>
+  <details><summary>What happens after the free trial?</summary><p>Pro renews at the plan you picked unless you cancel in Google Play before the 7 days end. If you cancel, you keep filming, assembling and captioning on Free, and your scenes and takes stay on your phone.</p></details>
+ </div>
+</div></section>
+
+<section class="band final"><div class="wrap">
+ <div><h2>Film your next video tonight</h2><p>Filming, editing and captions are free, with 5 AI scripts to try. Pro is free for the first 7 days.</p></div>
+ <div class="badges"><a class="badge" data-store="play" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="badge soon" data-store="ios" href="#download" aria-label="App Store version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Coming soon on the</small>App Store</span></a></div>
+ <div class="dstrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div></section>
+
+<footer class="band" style="padding-block:40px"><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#5BC4FF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-14 13 23)"><rect x="13" y="14" width="38" height="9" rx="2"/><path d="M23 14l-4 9M33 14l-4 9M43 14l-4 9"/></g><rect x="13" y="27" width="38" height="25" rx="4"/></g><circle cx="32" cy="39.5" r="5" fill="#FF3B5C"/></svg>VideoCrew</a>
+ <nav><a href="#download">Download</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hello@videocrew.app">Support</a></nav>
+ <p>© 2026 VideoCrew. Google Play, Android and Wear OS are trademarks of Google LLC. Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+</div></footer>
+
+<script>{
+/* Store links: set these once the listings are live. Leave IOS empty until the App Store version ships. */
+const STORE={PLAY:'https://play.google.com/store/apps/details?id=REPLACE_WITH_APPLICATION_ID',IOS:''};
+document.querySelectorAll('[data-store=play]').forEach(a=>{a.href=STORE.PLAY;a.target='_blank'});
+if(STORE.IOS){document.querySelectorAll('[data-store=ios]').forEach(a=>{a.href=STORE.IOS;a.target='_blank';a.classList.remove('soon');a.removeAttribute('aria-label');a.querySelector('small').textContent='Download on the'});
+ const t=document.querySelector('#s-ios .tagline');t.textContent='Available';t.className='tagline live';document.querySelector('#s-ios p').textContent='iPhone, with the watch remote on a paired Apple Watch.';document.querySelector('#s-ios .notify').outerHTML='<div class="badges" style="margin-top:12px">'+document.querySelector('.hero [data-store=ios]').outerHTML+'</div>';}
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
+if(isAnd){document.getElementById('s-play').classList.add('here')}
+if(isIOS){document.getElementById('s-ios').classList.add('here');document.querySelectorAll('.stores').forEach(x=>x.prepend(document.getElementById('s-ios')))}
+
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('st')||el.classList.contains('use')?(i%7)*60:0)+'ms';io.observe(el)});}
+const yr=document.getElementById('yr'),mo=document.getElementById('mo'),pr=document.getElementById('price'),sv=document.getElementById('save');
+function set(y){yr.setAttribute('aria-pressed',y);mo.setAttribute('aria-pressed',!y);pr.innerHTML=y?'$49.99 <small>per year</small>':'$5.99 <small>per month</small>';sv.hidden=!y}
+yr.addEventListener('click',()=>set(true));mo.addEventListener('click',()=>set(false));
+}</script>
+</body>
+</html>
