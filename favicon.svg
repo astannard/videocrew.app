@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#5BC4FF"/><g transform="rotate(-14 5 12)"><rect x="5" y="6.5" width="22" height="5.5" rx="1.2" fill="#04263D"/><path d="M12 6.5h3.2l-2.6 5.5H9.4zM20 6.5h3.2l-2.6 5.5h-3.2z" fill="#5BC4FF"/></g><rect x="6.5" y="14.5" width="19" height="12" rx="2.2" fill="none" stroke="#04263D" stroke-width="3"/><circle cx="16" cy="20.5" r="2.8" fill="#FF3B5C"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<defs><clipPath id="arm"><rect x="2.5" y="4" width="27" height="7" rx="1.6"/></clipPath></defs>
+<g transform="rotate(-12 2.5 11)">
+<rect x="2.5" y="4" width="27" height="7" rx="1.6" fill="#FFFFFF"/>
+<g clip-path="url(#arm)" fill="#0E1117"><path d="M5 4h4.5l-3.5 7H1.5zM14 4h4.5l-3.5 7h-4.5zM23 4h4.5l-3.5 7h-4.5z"/></g>
+<rect x="2.5" y="4" width="27" height="7" rx="1.6" fill="none" stroke="#0E1117" stroke-width="1.2"/>
+</g>
+<rect x="2.5" y="13" width="27" height="16.5" rx="2.5" fill="#5BC4FF" stroke="#0E1117" stroke-width="1.2"/>
+<circle cx="16" cy="21.25" r="4" fill="#FF3B5C" stroke="#0E1117" stroke-width="1"/>
+</svg>
