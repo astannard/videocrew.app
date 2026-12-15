@@ -267,7 +267,7 @@ footer p{color:var(--muted);font-size:14px;width:100%}
   <article class="store" id="s-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><h3>Android and Wear OS <span class="tagline live">Available</span></h3><p>Android phones, with the watch remote on Wear OS watches paired to that phone.</p>
    <div class="badges" style="margin-top:12px"><a class="badge" data-store="play" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Get it on</small>Google Play</span></a></div></article>
   <article class="store" id="s-ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F2F5F9" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><h3>iPhone and Apple Watch <span class="tagline later">Coming soon</span></h3><p>The iOS version is in the works. Send us a note and we'll email you the day it lands on the App Store.</p>
-   <div class="notify"><a class="btn o" href="mailto:hello@videocrew.app?subject=Tell%20me%20when%20VideoCrew%20is%20on%20iPhone">Email me when it's out</a><p class="hint" style="width:100%">Or write to hello@videocrew.app</p></div></article>
+   <div class="notify"><a class="btn o" href="mailto:support@videocrew.app?subject=Tell%20me%20when%20VideoCrew%20is%20on%20iPhone">Email me when it's out</a><p class="hint" style="width:100%">Or write to support@videocrew.app</p></div></article>
  </div>
 </div></section>
 
@@ -403,13 +403,13 @@ footer p{color:var(--muted);font-size:14px;width:100%}
 
 <footer class="band" style="padding-block:40px"><div class="wrap">
  <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#5BC4FF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-14 13 23)"><rect x="13" y="14" width="38" height="9" rx="2"/><path d="M23 14l-4 9M33 14l-4 9M43 14l-4 9"/></g><rect x="13" y="27" width="38" height="25" rx="4"/></g><circle cx="32" cy="39.5" r="5" fill="#FF3B5C"/></svg>VideoCrew</a>
- <nav><a href="#download">Download</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hello@videocrew.app">Support</a></nav>
+ <nav><a href="#download">Download</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@videocrew.app">Support</a></nav>
  <p>© 2026 VideoCrew. Google Play, Android and Wear OS are trademarks of Google LLC. Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
 </div></footer>
 
 <script>{
 /* Store links: set these once the listings are live. Leave IOS empty until the App Store version ships. */
-const STORE={PLAY:'https://play.google.com/store/apps/details?id=REPLACE_WITH_APPLICATION_ID',IOS:''};
+const STORE={PLAY:'https://play.google.com/store/apps/details?id=com.uppergrades.videocrew',IOS:''};
 document.querySelectorAll('[data-store=play]').forEach(a=>{a.href=STORE.PLAY;a.target='_blank'});
 if(STORE.IOS){document.querySelectorAll('[data-store=ios]').forEach(a=>{a.href=STORE.IOS;a.target='_blank';a.classList.remove('soon');a.removeAttribute('aria-label');a.querySelector('small').textContent='Download on the'});
  const t=document.querySelector('#s-ios .tagline');t.textContent='Available';t.className='tagline live';document.querySelector('#s-ios p').textContent='iPhone, with the watch remote on a paired Apple Watch.';document.querySelector('#s-ios .notify').outerHTML='<div class="badges" style="margin-top:12px">'+document.querySelector('.hero [data-store=ios]').outerHTML+'</div>';}
