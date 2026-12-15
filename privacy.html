@@ -5,28 +5,41 @@
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest"><meta name="robots" content="noindex">
+<link rel="manifest" href="/site.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#0E1117;color:#F2F5F9;font:17px/1.65 Inter,system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:48px 20px 80px}h1,h2{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}h1{font-size:40px}h2{font-size:22px;margin-top:36px}a{color:#5BC4FF}p,li{color:#C9D1DC}.draft{border:1.5px solid #F5B82E;background:#2A2108;color:#F5B82E;border-radius:12px;padding:12px 16px;font-weight:600}</style></head>
+<style>body{margin:0;background:#0E1117;color:#F2F5F9;font:17px/1.65 Inter,system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:48px 20px 80px}h1,h2{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}h1{font-size:40px}h2{font-size:22px;margin-top:36px}a{color:#5BC4FF}p,li{color:#C9D1DC}.draft{border:1.5px solid #F5B82E;background:#2A2108;color:#F5B82E;border-radius:12px;padding:12px 16px;font-weight:600}.meta{font-size:15px;color:#9AA6B6}strong{color:#F2F5F9}footer{margin-top:48px;padding-top:20px;border-top:1px solid #2C3644;font-size:15px}</style></head>
 <body><main>
 <p><a href="/">← VideoCrew</a></p>
 <h1>Privacy policy</h1>
-<p class="draft">Draft for review. Not yet legal advice or a final policy.</p>
-<p>Last updated: December 2026</p>
-<h2>Your footage stays on your phone</h2>
-<p>VideoCrew records, edits, grades, captions and exports video on your device. We do not upload your video or audio to our servers, and we have no copy of it. Videos only leave your phone if you choose to save them to your own Google Drive.</p>
-<h2>What leaves your phone</h2>
+<p class="meta">Last updated: December 15, 2026 · Publisher: UpperGrades · App: VideoCrew (com.uppergrades.videocrew) · Contact: <a href="mailto:support@videocrew.app">support@videocrew.app</a></p>
+
+<h2>1. Privacy by design (on-device first)</h2>
+<p>Your video recordings, audio tracks, intros, outros, music beds, and final exported videos never leave your device. All filming, teleprompting, auto-zoom, silence cropping, GPU color grading, loudness normalization, and caption rendering run 100% locally on your phone. VideoCrew contains no ads and never sells your personal data.</p>
+
+<h2>2. Information we collect and how it is used</h2>
 <ul>
-<li><strong>Script prompts.</strong> If you use Managed Cloud AI, the topic, notes and settings you type into AI Script Studio are sent through our server to Google's Gemini API to write your script. If you use your own Gemini key, they go straight to Google under your key. Gemini Nano and the offline director keep everything on the phone.</li>
-<li><strong>Google Drive (Pro).</strong> If you connect Google Drive and choose to save a video there, the file is sent from your phone to your own Drive using your Google account. We do not receive or keep a copy. You can disconnect Drive at any time in the app or in your Google account settings.</li>
-<li><strong>Purchases.</strong> Subscriptions are handled by Google Play. We receive the status of your subscription, not your payment details.</li>
-<li><strong>Account and usage counts.</strong> We keep an anonymous ID and how many AI scripts you have used this month, so we can apply plan limits.</li>
+<li><strong>Stays strictly on your device:</strong> Recorded takes, imported media, exported .mp4/.srt files, scripts, projects, Script Voices, teleprompter settings, and any optional personal Gemini API key (BYOK) stay locally on your device. If paired with a Wear OS watch, scene titles, controls, and temporary low-resolution viewfinder frames travel directly over Google Play Services' local Wearable Data Layer, never to our servers.</li>
+<li><strong>Anonymous account and anti-abuse identifier:</strong> To manage your 5 free Pro trial AI script runs and VideoCrew Pro subscription quota without requiring email sign-up, VideoCrew uses Firebase Anonymous Authentication, Firebase App Check (Google Play Integrity), and a one-way SHA-256 hash of your app-scoped Android ID.</li>
+<li><strong>AI script prompts and script text (optional):</strong> When you use Managed Cloud AI Scripting, the notes, script text, and tone/voice parameters you submit are sent over HTTPS to our Cloud Function proxy (europe-west2, London) and forwarded ephemerally to Google's Gemini API. We do not permanently store your scripts on our servers and do not use them to train AI models.</li>
+<li><strong>Subscriptions and purchase receipts:</strong> VideoCrew Pro subscriptions are processed exclusively by Google Play Billing. We receive non-financial purchase tokens and subscription status notifications to verify entitlements and sync your monthly AI quota in Cloud Firestore. We never see or store payment card details.</li>
+<li><strong>Optional Google Drive sync (VideoCrew Pro):</strong> If you explicitly connect Google Drive, VideoCrew requests read-only access (drive.readonly) solely to list and import script files (.txt, .md, .vpml, .xml, .zip) from your chosen VideoCrew folder and first-level project subfolders onto your device. VideoCrew's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+<li><strong>Product analytics:</strong> We use Firebase Analytics to record high-level, non-personal product funnel events (such as trial script usage and upgrade events) to improve the app.</li>
 </ul>
-<h2>Your Wear OS watch</h2>
-<p>The watch remote talks to your phone directly. The viewfinder preview is sent from the phone to the paired watch and is not stored or sent anywhere else.</p>
-<h2>Deleting your data</h2>
-<p>Uninstalling the app removes your scenes and takes from the phone. To delete the usage record we hold, email <a href="mailto:support@videocrew.app">support@videocrew.app</a>.</p>
-<h2>Contact</h2>
-<p><a href="mailto:support@videocrew.app">support@videocrew.app</a></p>
-<p><a href="/terms">Terms of service</a></p>
+
+<h2>3. Device permissions</h2>
+<ul>
+<li><strong>CAMERA:</strong> Record video takes and stream the rear-camera viewfinder to a paired Wear OS watch.</li>
+<li><strong>RECORD_AUDIO:</strong> Record voice audio, power the live mic VU meter, and detect silence for auto-stop and silence cropping.</li>
+<li><strong>BLUETOOTH_CONNECT and MODIFY_AUDIO_SETTINGS:</strong> Route audio from external Bluetooth or USB wireless microphones.</li>
+<li><strong>INTERNET:</strong> Optional Managed Cloud AI scripting, Google Play Billing verification, optional Google Drive script sync, and anonymous analytics.</li>
+</ul>
+
+<h2>4. Retention, deletion and your rights</h2>
+<ul>
+<li>Delete local scenes, takes, or uninstall the app anytime to permanently erase all on-device data (videos saved to Photos remain in your gallery until deleted there).</li>
+<li>To request deletion of your anonymous cloud entitlement record or support correspondence, email <a href="mailto:support@videocrew.app?subject=VideoCrew%20Data%20Deletion%20Request">support@videocrew.app</a> with subject "VideoCrew Data Deletion Request". You can revoke Google Drive access anytime in your <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</li>
+<li>VideoCrew is not directed to children under 13 (or the applicable local age of digital consent). Under UK GDPR, EU GDPR, and CCPA/CPRA, contact <a href="mailto:support@videocrew.app">support@videocrew.app</a> to exercise your data rights (we respond within 30 days).</li>
+</ul>
+
+<footer><p>Questions? Email <a href="mailto:support@videocrew.app">support@videocrew.app</a>.</p><p><a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p></footer>
 </main></body></html>
