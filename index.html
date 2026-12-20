@@ -199,8 +199,9 @@ footer p{color:var(--muted);font-size:14px;width:100%}
 .notify .btn{height:48px;font-size:15px}
 .hint{font-size:14px;color:var(--muted);margin-top:10px}
 /* hook */
-.hook .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-.hook ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.hook .wrap>div{max-width:900px}
+.hook ul{columns:2;column-gap:40px}.hook li{break-inside:avoid;margin-bottom:10px}
+.hook ul{margin:22px 0 0;padding:0;list-style:none}
 .hook li{display:flex;gap:12px;align-items:baseline}
 .hook li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sky);transform:translateY(-2px)}
 .tagpro{display:inline-block;font:600 12px/1 var(--text);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:var(--deep);color:var(--sky);margin-bottom:18px}
@@ -224,7 +225,7 @@ footer p{color:var(--muted);font-size:14px;width:100%}
 @media(max-width:520px){.uses{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:980px){.ai{grid-template-columns:1fr 1fr}.pipe{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:32px}.pipe::before{display:none}}
 @media(max-width:860px){
- .hook .wrap{grid-template-columns:minmax(0,1fr)}
+ .hook ul{columns:1}
  .dl .wrap{grid-template-columns:minmax(0,1fr)}
  .nav nav{display:none}.nav .btn{margin-left:auto}
  .hero .wrap,.step,.vpml .wrap:first-child,.faq .wrap,.plans,.final .wrap{grid-template-columns:minmax(0,1fr)}
@@ -317,7 +318,6 @@ footer p{color:var(--muted);font-size:14px;width:100%}
  <div><span class="tagpro">New in Pro · free live preview</span><h2>Open with a 3D title that stands behind you</h2>
   <p class="lead" style="margin-top:18px">The first second decides whether people keep watching. VideoCrew cuts you out of the frame, sets a solid 3D title into the room behind you, and animates it with physics and sound.</p>
   <ul><li>Person cutout at 30 fps, with clean edges on sleeves and arms</li><li>Snap the title to a wall or shelf line, or tuck it behind a wall</li><li>Room lighting matched, with your shadow cast across the letters</li><li>Drop In, Wall Snap or Word Pop entrances, with a landing thud, snap or pop</li><li>Walk out of shot 1 and the title peels off and collapses</li><li>AI suggests hook titles from your script</li></ul></div>
- <div class="shots"><div class="phone"><img src="img/hook-business.webp" alt="Presenter in a workshop with a 3D title reading 3 light tricks set into the wall behind his head" loading="lazy" width="600" height="1332"></div><div class="phone"><img src="img/hook-vlogger.webp" alt="Travel vlogger on a Lisbon street with a yellow 3D title reading Lisbon in 60s standing behind her" loading="lazy" width="600" height="1332"></div></div>
 </div></section>
 
 <section class="band vpml" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
