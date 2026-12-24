@@ -6,8 +6,8 @@ No build step. Serve the folder as-is (GitHub Pages, Netlify, Cloudflare Pages o
 
 ## Before launch
 
-- Set the store links in the `STORE` constant at the bottom of `index.html`. `PLAY` holds a placeholder app id. Leave `IOS` empty until the iPhone version ships; filling it turns the "coming soon" badges into live App Store buttons.
-- Confirm the contact address (`hello@videocrew.app`).
+- On launch day, set `PLAY` in the `STORE` constant at the bottom of `index.html` (the address is in the comment above it). Until then the page says "coming soon". Do the same with `IOS` when the iPhone version ships.
+- Confirm the contact address (`support@videocrew.app`).
 - Review `privacy.html` (draft). Google Play needs a privacy policy URL.
 
 ## Files

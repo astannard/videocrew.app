@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VideoCrew: script, film and edit videos on your phone</title>
-<meta name="claude:search" content="A dark, single-page marketing website for VideoCrew, an Android and Wear OS app for filming solo videos. Visitors read how the app scripts, films and edits on the phone, then tap store badges for Google Play or see that the App Store version is coming soon. Looks like a modern app landing page with phone and watch mock-ups, pricing and FAQ.">
-<meta name="description" content="VideoCrew is a film crew for one. It writes your multi-shot script, directs you on a teleprompter, and assembles the finished video on your phone, with a 3D hook title and animated captions. Free on Google Play.">
+<meta name="claude:search" content="A dark, single-page marketing website for VideoCrew, an Android and Wear OS app for filming solo videos. Visitors read how the app scripts, films and edits on the phone, then ask to be told when it reaches Google Play or the App Store. Looks like a modern app landing page with phone and watch mock-ups, pricing and FAQ.">
+<meta name="description" content="VideoCrew is a film crew for one. It writes your multi-shot script, directs you on a teleprompter, and assembles the finished video on your phone, with no watermark. Free to film and edit, coming soon to Google Play.">
 <link rel="canonical" href="https://videocrew.app/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -17,8 +17,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://videocrew.app/">
 <meta property="og:title" content="VideoCrew: your whole crew, on your phone">
-<meta property="og:description" content="Script it. Film it. Finish it. AI shot scripts, teleprompter filming, a Wear OS remote and one-tap editing, all on Android.">
-<meta property="og:image" content="https://videocrew.app/img/teleprompter.webp">
+<meta property="og:description" content="Script it. Film it. Finish it. AI shot scripts, teleprompter filming, a Wear OS remote and one-tap editing. Coming soon to Android.">
+<meta property="og:image" content="https://videocrew.app/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,7 +131,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .st span{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.4}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:56px}
 .figs div{border-left:1px solid var(--line);padding-left:18px}
-.figs b{display:block;font:800 clamp(28px,3vw,40px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.figs b{display:block;font:800 clamp(23px,3vw,40px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
 .figs span{color:var(--muted);font-size:14px}
 /* privacy */
 .priv{background:var(--surface);border-block:1px solid var(--line)}
@@ -154,9 +156,9 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .save{display:inline-block;margin-left:8px;background:var(--sky);color:var(--on-sky);border-radius:999px;padding:3px 10px;font:600 12px/1.4 var(--text);vertical-align:6px}
 /* faq */
 .faq .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
-details{border-top:1px solid var(--line);padding:18px 0}
+details{border-top:1px solid var(--line)}details p{padding-bottom:20px}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font:700 18px/1.35 var(--disp);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary{cursor:pointer;padding:18px 0;font:700 18px/1.35 var(--disp);list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::after{content:"+";color:var(--sky);font-size:24px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--muted)}
@@ -205,6 +207,11 @@ footer p{color:var(--muted);font-size:14px;width:100%}
 .hook li{display:flex;gap:12px;align-items:baseline}
 .hook li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sky);transform:translateY(-2px)}
 .tagpro{display:inline-block;font:600 12px/1 var(--text);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:var(--deep);color:var(--sky);margin-bottom:18px}
+.pro{display:inline-block;margin-left:4px;padding:3px 7px;border-radius:6px;background:var(--deep);color:var(--sky);font:600 12px/1.2 var(--text);letter-spacing:.02em;vertical-align:1px}
+.st .pro{display:inline-block;margin:0 0 0 2px;color:var(--sky);font-size:12px;line-height:1.2}
+[hidden]{display:none!important}
+.prelaunch{margin-top:32px}.prelaunch+.badges{margin-top:16px}
+.nav .m{display:none}
 /* polish */
 .hero{position:relative;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 78% 40%,rgba(91,196,255,.16),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(211,155,240,.08),transparent 70%)}
@@ -227,7 +234,8 @@ footer p{color:var(--muted);font-size:14px;width:100%}
 @media(max-width:860px){
  .hook ul{columns:1}
  .dl .wrap{grid-template-columns:minmax(0,1fr)}
- .nav nav{display:none}.nav .btn{margin-left:auto}
+ .nav nav{display:none}.nav .m{display:block;margin-left:auto;padding:12px 4px;color:var(--ink);font-weight:500;text-decoration:none}
+ footer nav a,.toggle button{min-height:44px;display:inline-flex;align-items:center}
  .hero .wrap,.step,.vpml .wrap:first-child,.faq .wrap,.plans,.final .wrap{grid-template-columns:minmax(0,1fr)}
  .step:nth-child(even) .shots{order:0}
  .stage{height:500px;order:0}.hero .phone{width:228px;transform:translateX(-58%)}.hero .watch{width:150px;bottom:30px;right:2%}.tag{display:none}
@@ -247,35 +255,25 @@ footer p{color:var(--muted);font-size:14px;width:100%}
 <body>
 <header><div class="nav wrap">
  <a class="logo" href="#top" aria-label="VideoCrew home"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#5BC4FF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-14 13 23)"><rect x="13" y="14" width="38" height="9" rx="2"/><path d="M23 14l-4 9M33 14l-4 9M43 14l-4 9"/></g><rect x="13" y="27" width="38" height="25" rx="4"/></g><circle cx="32" cy="39.5" r="5" fill="#FF3B5C"/></svg><span>VideoCrew</span></a>
- <nav><a href="#how">How it works</a><a href="#hook">3D hooks</a><a href="#script">AI scripts</a><a href="#finish">Editing</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+ <nav><a href="#how">How it works</a><a href="#hook">3D titles</a><a href="#script">AI scripts</a><a href="#finish">Editing</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+ <a class="m" href="#pricing">Pricing</a>
  <a class="btn p" href="#download">Get the app</a>
 </div></header>
 <div class="dstrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <section class="band hero" id="top"><div class="wrap">
  <div>
-  <span class="eyebrow"><i></i>Now on Android and Wear OS</span>
+  <span class="eyebrow"><i></i><span data-live="Now on Android and Wear OS">Coming soon to Android and Wear OS</span></span>
   <h1>Your whole video crew, on your phone.</h1>
   <p class="lead">Script it. Film it. Finish it. VideoCrew is a film crew for one. It writes your multi-shot script, directs you through every take on a teleprompter, and assembles the finished video on the phone. No laptop, no editing timeline.</p>
   <div class="strip" aria-label="Example shot directions"><span class="pill s"><b>START</b><span>Smile into lens</span></span><span class="pill c"><b>CUE</b><span>Gesture to camera</span></span><span class="pill z"><b>ZOOM</b><span>1.3x</span></span><span class="pill e"><b>END</b><span>Hold 2s</span></span></div>
-  <div class="badges"><a class="badge" data-store="play" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="badge soon" data-store="ios" href="#download" aria-label="App Store version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Coming soon on the</small>App Store</span></a></div>
-  <p class="note">Free to film and edit, with no watermark and 5 AI scripts to try. iPhone and Apple Watch versions are on the way.</p>
+  <div class="prelaunch"><a class="btn p" href="#download">Tell me when it's out</a></div>
+  <div class="badges"><a class="badge soon" data-store="play" href="#download" rel="noopener" aria-label="Google Play version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Coming soon to</small>Google Play</span></a><a class="badge soon" data-store="ios" href="#download" aria-label="App Store version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Coming soon on the</small>App Store</span></a></div>
+  <p class="note">Free to film and edit, with no watermark and 5 AI scripts to try. iPhone and Apple Watch versions will follow.</p>
  </div>
  <div class="stage" aria-label="VideoCrew on a phone and a Wear OS watch">
   <div class="phone"><img src="img/teleprompter.webp" alt="Teleprompter screen with START, CUE and END direction banners over the script and a live camera preview of the presenter" width="600" height="1336"></div>
   <div class="watch"><img src="img/w-viewfinder.webp" alt="Wear OS watch showing the rear camera live viewfinder of a presenter in his studio, with a Rec button" width="360" height="360"></div>
- </div>
-</div></section>
-
-<section class="band dl" id="download"><div class="wrap">
- <div><h2>Get VideoCrew</h2>
-  <p class="lead" style="margin-top:18px">Install it on your Android phone and it finds your Wear OS watch on its own. Filming and editing are free, with no watermark. Pro is free for the first 7 days.</p>
-  <div class="strip" style="margin-top:24px"><span class="pill s"><b>START</b><span>Install</span></span><span class="pill c"><b>CUE</b><span>Type a topic</span></span><span class="pill e"><b>END</b><span>Film tonight</span></span></div></div>
- <div class="stores">
-  <article class="store" id="s-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><h3>Android and Wear OS <span class="tagline live">Available</span></h3><p>Android phones, with the watch remote on Wear OS watches paired to that phone.</p>
-   <div class="badges" style="margin-top:12px"><a class="badge" data-store="play" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Get it on</small>Google Play</span></a></div></article>
-  <article class="store" id="s-ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F2F5F9" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><h3>iPhone and Apple Watch <span class="tagline later">Coming soon</span></h3><p>The iOS version is in the works. Send us a note and we'll email you the day it lands on the App Store.</p>
-   <div class="notify"><a class="btn o" href="mailto:support@videocrew.app?subject=Tell%20me%20when%20VideoCrew%20is%20on%20iPhone">Email me when it's out</a><p class="hint" style="width:100%">Or write to support@videocrew.app</p></div></article>
  </div>
 </div></section>
 
@@ -284,14 +282,14 @@ footer p{color:var(--muted);font-size:14px;width:100%}
  <div class="steps">
   <article class="step rv" id="script">
    <div><span class="num">1</span><h3>Write the shots with AI</h3>
-    <p>Type a topic and a few rough bullets, pick a length and a tone. AI Script Studio turns them into numbered shots with timings, word counts and camera directions, paced at 150 words a minute.</p>
-    <ul><li>Multi-shot scripts or three opening hooks to choose from</li><li>30, 45, 60 or 90 seconds, in one of four delivery tones</li><li>Import your own .md, .txt or .zip scripts</li></ul></div>
+    <p>Type a topic and a few rough bullets, then pick a length and a voice. AI Script Studio turns them into numbered shots with timings and camera directions, paced to how fast you speak.</p>
+    <ul><li>Multi-shot scripts or three opening hooks to choose from</li><li>30, 45, 60 or 90 seconds, in one of six script voices or your own</li><li>Ask for changes in plain words, or split and merge shots yourself</li><li>Already have a script? Paste it in, or import .txt, .md or .zip files</li></ul></div>
    <div class="shots"><div class="phone"><img src="img/ai-prompt.webp" alt="AI Script Studio prompt with topic, bullet notes, target length and tone" loading="lazy" width="600" height="1332"></div><div class="phone"><img src="img/ai-result.webp" alt="Generated visual script with three shots and direction pills" loading="lazy" width="600" height="1332"></div></div>
   </article>
   <article class="step rv">
    <div><span class="num">2</span><h3>Film to on-screen direction</h3>
     <p>The script scrolls on screen while you record. Direction banners tell you where to look and what to do at the start, middle and end of each shot, so every cut lands clean.</p>
-    <ul><li>Zoom set per shot, with Auto-Zoom punch-ins mid-shot</li><li>Exposure and white balance lock, auto-stop on silence</li><li>External mics with a live level meter</li><li>Star the best take; it goes straight to the edit</li></ul></div>
+    <ul><li>Zoom set per shot, with Auto-Zoom punch-ins mid-shot</li><li>Lock the light for the whole scene, so shots match</li><li>Walk-in cue for shots where you step into frame</li><li>Vertical or landscape, with a framing grid and a bright mode for sunlight</li><li>External mics with a live level meter, and auto-stop on silence</li><li>Star the best take; it goes straight to the edit</li></ul></div>
    <div class="shots"><div class="phone"><img src="img/scenes.webp" alt="Scenes list with shot timing, Auto-Zoom and START, CUE and END directions" loading="lazy" width="600" height="1332"></div><div class="phone"><img src="img/takes.webp" alt="Takes review with video thumbnails and the best take starred" loading="lazy" width="600" height="1332"></div></div>
   </article>
   <article class="step rv" id="watch">
@@ -307,17 +305,17 @@ footer p{color:var(--muted);font-size:14px;width:100%}
   </article>
   <article class="step rv" id="finish">
    <div><span class="num">4</span><h3>Finish it in the Assembly Studio</h3>
-    <p>VideoCrew joins your starred takes and trims the dead air. Four tabs, Hook, Trim, Audio and Look, hold the rest, with sliders right under the live preview. Every video remembers its own settings, and export keeps running if you switch apps.</p>
-    <ul><li>Tight, natural or relaxed cut pacing, with clean, unwatermarked exports</li><li>A quiet lead-in that softens room noise before your first word</li><li>Animated captions in Bold Pop, Minimal Shadow or Clean Box, kept inside social safe zones</li><li>Voice isolation and room de-noise, with music that ducks under your speech</li><li>Colour match, skin tone and warmth across every cut</li></ul></div>
+    <p>VideoCrew joins your starred takes and trims the dead air. Four tabs, Hook, Trim, Audio and Look, hold the rest, with sliders right under the live preview. Every video remembers its own settings. Export shows how long it will take and keeps going if you switch apps.</p>
+    <ul><li>Tight, natural or relaxed cut pacing, exported with no watermark</li><li>A quiet lead-in that softens room noise before your first word</li><li><span>Animated captions in three styles, plus .srt and .vtt files for other editors <span class="pro">Pro</span></span></li><li><span>Voice isolation, wind filter and even loudness, with music that dips under your speech <span class="pro">Pro</span></span></li><li><span>Colour match, skin tone and warmth across every cut <span class="pro">Pro</span></span></li></ul></div>
    <div class="shots"><div class="phone"><img src="img/shots.webp" alt="Scene with three shots and filming progress" loading="lazy" width="600" height="1332"></div><div class="phone"><img src="img/assembly.webp" alt="Assembly studio with colour, silence trim and audio settings" loading="lazy" width="600" height="1332"></div></div>
   </article>
  </div>
 </div></section>
 
 <section class="band hook" id="hook"><div class="wrap">
- <div><span class="tagpro">New in Pro · free live preview</span><h2>Open with a 3D title that stands behind you</h2>
+ <div><span class="tagpro">Pro · preview it free</span><h2>Open with a 3D title that stands behind you</h2>
   <p class="lead" style="margin-top:18px">The first second decides whether people keep watching. VideoCrew cuts you out of the frame, sets a solid 3D title into the room behind you, and animates it with physics and sound.</p>
-  <ul><li>Person cutout at 30 fps, with clean edges on sleeves and arms</li><li>Snap the title to a wall or shelf line, or tuck it behind a wall</li><li>Room lighting matched, with your shadow cast across the letters</li><li>Drop In, Wall Snap or Word Pop entrances, with a landing thud, snap or pop</li><li>Walk out of shot 1 and the title peels off and collapses</li><li>AI suggests hook titles from your script</li></ul></div>
+  <ul><li>You stay in front, cut out cleanly in every frame</li><li>Sit the title on a wall, shelf or desk line, or tuck it behind an edge</li><li>Lighting matched to your room, with your shadow falling across the letters</li><li>Eight colour schemes and six fonts, or a full-width word stack</li><li>Letters drop in, snap to the wall or pop up word by word, with sound</li><li>Walk out of shot and the title peels off and collapses</li><li>AI suggests titles from your script</li></ul></div>
 </div></section>
 
 <section class="band vpml" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
@@ -333,10 +331,10 @@ footer p{color:var(--muted);font-size:14px;width:100%}
  </article><p class="small">Example shot card, written by AI Script Studio from a topic and three bullets.</p></div>
 </div>
 <div class="wrap"><div class="ai">
- <div><h3>Managed Cloud AI</h3><p>No API key to set up. Scripts are written through the VideoCrew server.</p><small>Pro: 200 scripts a month</small></div>
- <div><h3>Your own Gemini key</h3><p>Bring your own API key and pay Google directly for what you use.</p><small>Pay as you go</small></div>
- <div><h3>Gemini Nano</h3><p>On supported phones, scripts are written on the device itself, offline.</p><small>On supported phones</small></div>
- <div><h3>Offline director</h3><p>No AI at all. Paste your script and the app splits it into shots and adds directions.</p><small>Works with no connection</small></div>
+ <div><h3>VideoCrew AI</h3><p>Nothing to set up. Your notes go to our server and come back as shots.</p><small>5 scripts free, 200 a month with Pro</small></div>
+ <div><h3>Your own Gemini key</h3><p>Add your own API key and pay Google directly for what you use.</p><small>Free in VideoCrew</small></div>
+ <div><h3>AI on your phone</h3><p>Gemini Nano writes scripts on the phone itself, with nothing sent anywhere.</p><small>Free, on supported phones</small></div>
+ <div><h3>Templates</h3><p>No AI at all. Paste your script and the app splits it into shots and adds directions.</p><small>Free, works offline</small></div>
 </div></div></section>
 
 <section class="band"><div class="wrap">
@@ -344,19 +342,19 @@ footer p{color:var(--muted);font-size:14px;width:100%}
  <div class="pipe" role="list">
   <div class="st rv" role="listitem"><i>1</i><strong>Best takes</strong><span>Starred take for each shot</span></div>
   <div class="st rv" role="listitem"><i>2</i><strong>Silence trim</strong><span>Dead air cut at your pacing</span></div>
-  <div class="st rv" role="listitem"><i>3</i><strong>Colour match</strong><span>Exposure and white balance evened out</span></div>
-  <div class="st rv" role="listitem"><i>4</i><strong>Skin tone</strong><span>Skin-tone LUTs and redness reduction</span></div>
-  <div class="st rv" role="listitem"><i>5</i><strong>Audio polish</strong><span>Loudness, wind filter, ducked music</span></div>
-  <div class="st rv" role="listitem"><i>6</i><strong>Captions</strong><span>Burned in, plus an .srt file</span></div>
-  <div class="st rv" role="listitem"><i>7</i><strong>Export</strong><span>A 1080×1920 file, made on the phone</span></div>
+  <div class="st rv" role="listitem"><i>3</i><strong>Colour match <span class="pro">Pro</span></strong><span>Exposure and white balance evened out</span></div>
+  <div class="st rv" role="listitem"><i>4</i><strong>Skin tone <span class="pro">Pro</span></strong><span>Redness reduced, warmth adjusted</span></div>
+  <div class="st rv" role="listitem"><i>5</i><strong>Audio polish <span class="pro">Pro</span></strong><span>Even loudness, less wind and room noise</span></div>
+  <div class="st rv" role="listitem"><i>6</i><strong>Captions <span class="pro">Pro</span></strong><span>On the video, or as a file</span></div>
+  <div class="st rv" role="listitem"><i>7</i><strong>Export</strong><span>Full HD, made on the phone</span></div>
  </div>
- <p class="small" style="margin-top:28px">Best takes, silence trim and export are free. Colour, skin tone, audio polish and captions preview free and export with Pro.</p>
- <div class="figs"><div><b>−16 dBFS</b><span>loudness, matched across shots</span></div><div><b>1080×1920</b><span>vertical HD export</span></div><div><b>0 uploads</b><span>footage processed on the phone</span></div><div><b>1 tap</b><span>from takes to a finished file</span></div></div>
+ <p class="small" style="margin-top:28px">Steps without a Pro label are free. You can preview the Pro steps for free, then export with them on Pro or without them on Free.</p>
+ <div class="figs"><div><b>0 watermarks</b><span>on any export, free or Pro</span></div><div><b>Full HD</b><span>vertical or landscape</span></div><div><b>0 uploads</b><span>footage stays on the phone</span></div><div><b>1 tap</b><span>from takes to a finished video</span></div></div>
 </div></section>
 
 <section class="band priv"><div class="wrap">
  <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#5BC4FF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-14 13 23)"><rect x="13" y="14" width="38" height="9" rx="2"/><path d="M23 14l-4 9M33 14l-4 9M43 14l-4 9"/></g><rect x="13" y="27" width="38" height="25" rx="4"/></g><circle cx="32" cy="39.5" r="5" fill="#FF3B5C"/></svg>
- <div><h2>Your footage never leaves your phone</h2><p>Filming, colour grading, audio and captions all run on the device. Only the words you send to AI Script Studio go to the cloud, and you can switch that off by using Gemini Nano or the offline director.</p></div>
+ <div><h2>Your footage never leaves your phone</h2><p>Filming, colour grading, audio and captions all run on the device. Only the words you send to AI Script Studio go to the cloud, and you can avoid that by using AI on your phone or templates.</p></div>
 </div></section>
 
 <section class="band" id="uses"><div class="wrap">
@@ -371,32 +369,44 @@ footer p{color:var(--muted);font-size:14px;width:100%}
 </div></section>
 
 <section class="band" id="pricing"><div class="wrap">
- <h2>Film and edit for free. Add 3D hooks, captions and polish with Pro.</h2>
+ <h2>Film and edit for free. Add 3D titles, captions and polish with Pro.</h2>
  <div class="plans">
-  <div class="plan rv"><h3>Free</h3><div class="price">$0</div>
+  <div class="plan rv"><h3>Free</h3><div class="price" id="free">$0</div>
    <ul>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Unlimited scenes, shots and takes, with best-take starring</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Teleprompter filming with direction banners and zoom presets</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Assembly Studio: stitch, trim and auto-crop silence, with clean, unwatermarked exports</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Quiet walk-in lead-in, auto-muted cue beeps and background export</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Wear OS take review on your wrist</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Live preview of every Pro effect before you upgrade</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>5 AI scripts to try in AI Script Studio</span></li>
-   </ul><a class="btn o" href="#download">Download free</a></div>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Unlimited scenes, shots and takes</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Teleprompter with on-screen directions, zoom and light lock</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>The full Wear OS remote: live viewfinder, record, review and retake</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Join, trim and cut silences, then export with no watermark</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Script import, with shot splitting and merging</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>5 AI scripts to try, or use your own Gemini key or on-phone AI</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Free preview of every Pro effect</span></li>
+   </ul><a class="btn o" href="#download" data-live="Download free">Tell me when it's out</a></div>
   <div class="plan on rv"><h3>Pro <span class="save" id="save">Save 30%</span></h3>
    <div class="toggle" role="group" aria-label="Billing period"><button type="button" id="yr" aria-pressed="true">Yearly</button><button type="button" id="mo" aria-pressed="false">Monthly</button></div>
    <div class="price" id="price">$49.99 <small>per year</small></div>
    <ul>
     <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Everything in Free</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>3D hook titles that stand behind you, with physics animations and sound effects <span class="save" style="margin-left:4px;vertical-align:1px">New</span></span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Animated creator-style captions, burned in plus .srt</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Studio Polish: colour match, skin tone and warmth, voice isolation, de-noise, ducked music, intros and outros</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Turn rough notes into multi-shot scripts timed to your pace, then Auto-Direct them</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Script Voices, 1-tap rewrites and 3 opening hooks on demand</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Multi-Project workspaces, each with its own intros, outros, music and voices</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>200 Cloud AI scripts a month included, with zero setup</span></li>
-   </ul><a class="btn p" href="#download">Start 7-day free trial</a>
-   <p class="note">Cancel anytime in Google Play subscriptions.</p></div>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>3D opening titles that stand behind you, with movement and sound</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Animated captions on the video, plus .srt and .vtt files</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Colour match, skin tone and warmth</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Voice isolation, wind filter and even loudness</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Background music, intros and outros</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Projects, each with its own intros, outros, music and voice</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>200 AI scripts a month, including rewrites and opening hooks</span></li>
+   </ul><a class="btn p" href="#download" data-live="Start 7-day free trial">Get told at launch</a>
+   <p class="note">Renews automatically after the trial. Cancel any time in Google Play.</p></div>
+ </div>
+</div></section>
+
+<section class="band dl" id="download"><div class="wrap">
+ <div><h2>Get VideoCrew</h2>
+  <p class="lead" style="margin-top:18px"><span data-live="Install it on your Android phone and pair your Wear OS watch.">VideoCrew is in final testing on Android.</span> Filming and editing are free, with no watermark. Pro starts with a 7-day free trial.</p>
+  <div class="strip" style="margin-top:24px"><span class="pill s"><b>START</b><span>Install</span></span><span class="pill c"><b>CUE</b><span>Type a topic</span></span><span class="pill e"><b>END</b><span>Film it</span></span></div></div>
+ <div class="stores">
+  <article class="store" id="s-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><h3>Android and Wear OS <span class="tagline later">Coming soon</span></h3><p>For phones on Android 13 or newer, with a remote on the Wear OS watch paired to that phone.</p>
+   <div class="notify"><a class="btn o" href="mailto:support@videocrew.app?subject=Tell%20me%20when%20VideoCrew%20is%20on%20Google%20Play">Email me when it's out</a></div><div class="badges" style="margin-top:12px" hidden><a class="badge soon" data-store="play" href="#download" rel="noopener" aria-label="Google Play version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Coming soon to</small>Google Play</span></a></div></article>
+  <article class="store" id="s-ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F2F5F9" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><h3>iPhone and Apple Watch <span class="tagline later">Coming soon</span></h3><p>The iOS version is in the works. Send us a note and we'll email you the day it lands on the App Store.</p>
+   <div class="notify"><a class="btn o" href="mailto:support@videocrew.app?subject=Tell%20me%20when%20VideoCrew%20is%20on%20iPhone">Email me when it's out</a><p class="hint" style="width:100%">Or write to support@videocrew.app</p></div></article>
  </div>
 </div></section>
 
@@ -404,18 +414,18 @@ footer p{color:var(--muted);font-size:14px;width:100%}
  <h2>Questions</h2>
  <div>
   <details open><summary>Do I need a laptop or editing software?</summary><p>No. Writing, filming, editing and exporting all happen in the app on your phone.</p></details>
-  <details><summary>Which devices does it work on?</summary><p>Android phones today, with the watch remote on Wear OS watches paired to that phone. iPhone and Apple Watch versions are coming to the App Store. Use the <a href="#download">download section</a> to hear when.</p></details>
+  <details><summary>What do I get without paying?</summary><p>Writing, filming, the watch remote, trimming and exports with no watermark, for as long as you like. You also get 5 AI scripts. Pro adds 3D titles, captions, colour and sound polish, music, intros and outros, Projects and 200 AI scripts a month. You can preview the Pro effects on your own video before you decide.</p></details>
+  <details><summary>Which devices does it work on?</summary><p>Phones on Android 13 or newer, with the remote on a paired Wear OS watch. iPhone and Apple Watch versions will follow. Use the <a href="#download">download section</a> to hear when.</p></details>
   <details><summary>Can I use a microphone?</summary><p>Yes. USB and wireless mics work, with a live level meter on screen while you record.</p></details>
-  <details><summary>Can I use a script I already wrote?</summary><p>Yes. Paste it in or import a .md, .txt or .zip file, and VideoCrew splits it into shots and adds directions you can edit.</p></details>
-  <details><summary>Does my video get uploaded anywhere?</summary><p>No. All video and audio processing runs on the phone, and your videos never leave it. Only script prompts are sent to the cloud, and only if you use Managed Cloud AI or your own Gemini key.</p></details>
-  <details><summary>Can I import scripts I've already written?</summary><p>Yes. Import a .txt or .md script, or a .zip with several of them, straight from your phone. You can also paste a script in. Importing is free.</p></details>
+  <details><summary>Can I use a script I already wrote?</summary><p>Yes, and it's free. Paste it in, or import a .txt or .md file or a .zip of several. VideoCrew splits it into shots and adds directions you can edit.</p></details>
+  <details><summary>Does my video get uploaded anywhere?</summary><p>No. All video and audio processing runs on the phone, and your videos never leave it. Only script prompts are sent to the cloud, and only if you use VideoCrew AI or your own Gemini key.</p></details>
   <details><summary>What happens after the free trial?</summary><p>Pro renews at the plan you picked unless you cancel in Google Play before the 7 days end. If you cancel, you keep filming and editing on Free, and your scenes and takes stay on your phone.</p></details>
  </div>
 </div></section>
 
 <section class="band final"><div class="wrap">
- <div><h2>Film your next video tonight</h2><p>Filming and editing are free, with 5 AI scripts to try. Pro is free for the first 7 days.</p></div>
- <div class="badges"><a class="badge" data-store="play" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="badge soon" data-store="ios" href="#download" aria-label="App Store version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Coming soon on the</small>App Store</span></a></div>
+ <div><h2 data-live="Film your next video tonight">Be first to film with VideoCrew</h2><p>Filming and editing are free, with 5 AI scripts to try. Pro starts with a 7-day free trial.</p></div>
+ <div class="badges"><a class="badge soon" data-store="play" href="#download" rel="noopener" aria-label="Google Play version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DD68C" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#F5B82E" d="m16.8 8.7 3.4 2c.9.5.9 1.8 0 2.4l-3.4 2L13.5 12z"/><path fill="#FF3B5C" d="M13.5 12 3.6 22.2c.3.2.8.2 1.2 0l12-6.9z"/><path fill="#5BC4FF" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/></svg><span><small>Coming soon to</small>Google Play</span></a><a class="badge soon" data-store="ios" href="#download" aria-label="App Store version coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Coming soon on the</small>App Store</span></a></div>
  <div class="dstrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div></section>
 
@@ -426,9 +436,13 @@ footer p{color:var(--muted);font-size:14px;width:100%}
 </div></footer>
 
 <script>{
-/* Store links: set these once the listings are live. Leave IOS empty until the App Store version ships. */
-const STORE={PLAY:'https://play.google.com/store/apps/details?id=com.uppergrades.videocrew',IOS:''};
-document.querySelectorAll('[data-store=play]').forEach(a=>{a.href=STORE.PLAY;a.target='_blank'});
+/* Store links. The page says "coming soon" until these are filled in.
+   On launch day set PLAY to https://play.google.com/store/apps/details?id=com.uppergrades.videocrew
+   and the badges, buttons and wording switch to live by themselves. Leave IOS empty until the App Store version ships. */
+const STORE={PLAY:'',IOS:''};
+if(STORE.PLAY){document.querySelectorAll('[data-store=play]').forEach(a=>{a.href=STORE.PLAY;a.target='_blank';a.classList.remove('soon');a.removeAttribute('aria-label');a.querySelector('small').textContent='Get it on'});
+ document.querySelectorAll('[data-live]').forEach(e=>{e.textContent=e.dataset.live});document.querySelector('.prelaunch').remove();
+ const c=document.getElementById('s-play'),t=c.querySelector('.tagline');t.textContent='Available';t.className='tagline live';c.querySelector('.notify').remove();c.querySelector('.badges').hidden=false}
 if(STORE.IOS){document.querySelectorAll('[data-store=ios]').forEach(a=>{a.href=STORE.IOS;a.target='_blank';a.classList.remove('soon');a.removeAttribute('aria-label');a.querySelector('small').textContent='Download on the'});
  const t=document.querySelector('#s-ios .tagline');t.textContent='Available';t.className='tagline live';document.querySelector('#s-ios p').textContent='iPhone, with the watch remote on a paired Apple Watch.';document.querySelector('#s-ios .notify').outerHTML='<div class="badges" style="margin-top:12px">'+document.querySelector('.hero [data-store=ios]').outerHTML+'</div>';}
 const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
@@ -439,7 +453,11 @@ if('IntersectionObserver' in window){document.documentElement.classList.add('js'
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('st')||el.classList.contains('use')?(i%7)*60:0)+'ms';io.observe(el)});}
 const yr=document.getElementById('yr'),mo=document.getElementById('mo'),pr=document.getElementById('price'),sv=document.getElementById('save');
-function set(y){yr.setAttribute('aria-pressed',y);mo.setAttribute('aria-pressed',!y);pr.innerHTML=y?'$49.99 <small>per year</small>':'$5.99 <small>per month</small>';sv.hidden=!y}
+/* UK visitors see pounds. Everyone else sees dollars, and Google Play shows the price in their own currency. */
+const uk=Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/London',P=uk?{y:'£39.99',m:'£4.99',s:'Save 33%'}:{y:'$49.99',m:'$5.99',s:'Save 30%'};
+document.getElementById('free').textContent=uk?'£0':'$0';sv.textContent=P.s;
+function set(y){yr.setAttribute('aria-pressed',y);mo.setAttribute('aria-pressed',!y);pr.innerHTML=y?P.y+' <small>per year</small>':P.m+' <small>per month</small>';sv.hidden=!y}
+set(true);
 yr.addEventListener('click',()=>set(true));mo.addEventListener('click',()=>set(false));
 }</script>
 </body>
